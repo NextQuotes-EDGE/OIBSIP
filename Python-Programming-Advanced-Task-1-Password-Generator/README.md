@@ -1,5 +1,7 @@
 # Secure Random Password Generator
 
+![Password generator screenshot](docs/screenshots/password_generator.png)
+
 ## Overview
 A desktop password generator built with Python and Tkinter. It generates strong, unpredictable passwords using Python's cryptographically secure `secrets` module.
 

@@ -1,7 +1,10 @@
 # Architecture
 
 ## Overview
-The deliverable contains three independent desktop applications. Each app has its own entry point, dependencies, tests, and README. There is no shared runtime between apps (the chat client/server share a small `shared/protocol.py` inside the chat project only).
+The deliverable contains three independent desktop applications, each in its
+own named task folder with a README and screenshot. Application logic is
+independent; the Tkinter palette and component styles are centralized in
+`shared_ui/theme.py`.
 
 ## 1. Password Generator
 **Goal:** generate secure passwords locally with a Tkinter UI.
@@ -9,6 +12,7 @@ The deliverable contains three independent desktop applications. Each app has it
 - `core/generator.py` — pure logic: option validation, secure generation (`secrets`), strength heuristic.
 - `ui/app.py` — Tkinter/ttk UI, clipboard handling, session-only history.
 - `main.py` — launches UI.
+- `shared_ui/theme.py` — shared typography, component states, and emerald palette.
 
 Data flow: user selects options -> UI builds `PasswordOptions` -> core validates -> core generates password with `secrets` -> UI displays/copies -> history stored only in memory (max 5) -> cleared on close.
 
@@ -20,6 +24,7 @@ Data flow: user selects options -> UI builds `PasswordOptions` -> core validates
 - `charts/plot.py` — Matplotlib trend chart (lazy import).
 - `ui/app.py` — Tkinter dashboard (form, result, table, chart action).
 - `main.py` — launches UI.
+- `shared_ui/theme.py` — shared typography, component states, and healthcare palette.
 
 Data flow: user enters name/weight/height -> core validates/calculates -> repository inserts record (transaction via sqlite context manager) -> UI refreshes history table -> chart reads selected user's records.
 
@@ -33,6 +38,7 @@ Data flow: user enters name/weight/height -> core validates/calculates -> reposi
 - `server/main.py` — CLI entry point.
 - `client/app.py` — Tkinter client, background reader thread, UI event queue.
 - `client/main.py` — client entry point.
+- `shared_ui/theme.py` — shared typography, component states, and indigo palette.
 
 Data flow: client connects TCP -> register/login JSON command -> server validates + auth -> server assigns session/room -> messages validated/rate-limited -> persisted to SQLite -> broadcast to same-room authenticated clients -> clients render and notify.
 

@@ -20,7 +20,7 @@ This document summarizes the security controls implemented in the three applicat
 ## BMI Tracker
 
 ### Controls
-- **Local-only data:** records stored in local SQLite (`bmi_tracker/data/bmi_records.db`); no network transmission.
+- **Local-only data:** records stored in local SQLite (`bmi_tracker/data/bmi_records.db` within the BMI task folder); no network transmission.
 - **Parameterized SQL:** all queries use placeholders.
 - **Validation:** name/weight/height validated for type, range, and realism before calculation/save.
 - **DB constraints:** `CHECK` constraints enforce positive/realistic measurements and valid categories; primary key; index on `(user_name, recorded_at)`.

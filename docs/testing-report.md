@@ -1,18 +1,19 @@
 # Testing Report
 
 ## Scope
-Automated tests and runtime smoke checks were executed for the three deliverables in `python-internship/`:
+Automated tests and runtime smoke checks were executed for the three
+task-folder deliverables:
 
-- `password_generator`
-- `bmi_tracker`
-- `chat_application`
+- `Python-Programming-Advanced-Task-1-Password-Generator`
+- `Python-Programming-Advanced-Task-2-BMI-Tracker`
+- `Python-Programming-Advanced-Task-3-LAN-Chat-Application`
 
-Environment: Linux, Python 3.12.3, Tkinter available, Matplotlib 3.10.1, local workspace.
+Environment: Linux, Python 3.13.5, Tkinter available, Matplotlib 3.10.1, local workspace.
 
 ## Automated tests executed
 
 ### 1) Password Generator
-Command (run from `python-internship/password_generator`):
+Command (run from `Python-Programming-Advanced-Task-1-Password-Generator/password_generator`):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -30,7 +31,7 @@ Covered:
 - strength heuristic labels/flag
 
 ### 2) BMI Tracker
-Command (run from `python-internship/bmi_tracker`):
+Command (run from `Python-Programming-Advanced-Task-2-BMI-Tracker/bmi_tracker`):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -47,7 +48,7 @@ Covered:
 - history ordering/filter by user
 
 ### 3) Chat Application
-Command (run from `python-internship/chat_application`):
+Command (run from `Python-Programming-Advanced-Task-3-LAN-Chat-Application/chat_application`):
 
 ```bash
 python -m unittest discover -s tests -v
@@ -76,9 +77,9 @@ python -c "import matplotlib; print(matplotlib.__version__)"  # -> 3.10.1+dfsg1
 ```
 
 GUI smoke runs (headless Xvfb, screenshots captured as evidence):
-- Password Generator: launched, generated password, screenshot saved to `docs/screenshots/password_generator.png`.
-- BMI Tracker: launched, saved two records for `Alice`, loaded history table, screenshot saved to `docs/screenshots/bmi_tracker.png`.
-- Chat Application: started server on localhost ephemeral port, launched client, registered/logged in, sent two room messages (including emoji shortcodes), screenshot saved to `docs/screenshots/chat_client.png`.
+- Password Generator: launched, generated password, screenshot saved to `Python-Programming-Advanced-Task-1-Password-Generator/docs/screenshots/password_generator.png`.
+- BMI Tracker: launched, saved test records, loaded history table, screenshot saved to `Python-Programming-Advanced-Task-2-BMI-Tracker/docs/screenshots/bmi_tracker.png`.
+- Chat Application: started a local test server, launched client, registered/logged in, joined a room, and exchanged messages; screenshot saved to `Python-Programming-Advanced-Task-3-LAN-Chat-Application/docs/screenshots/chat_client.png`.
 
 ## Defects found and fixes applied during implementation
 - **Screenshot smoke harness import path:** initial screenshot script used wrong working directory/import path (`ModuleNotFoundError: No module named 'ui'`). Fixed by running scripts from each project root with correct `sys.path`.

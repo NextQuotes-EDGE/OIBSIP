@@ -1,5 +1,7 @@
 # BMI Calculator and Health Record Tracker
 
+![BMI tracker screenshot](docs/screenshots/bmi_tracker.png)
+
 ## Overview
 A desktop BMI tracker built with Python, Tkinter, SQLite, and Matplotlib. It calculates BMI, classifies results, stores records locally per user, and displays historical trends.
 

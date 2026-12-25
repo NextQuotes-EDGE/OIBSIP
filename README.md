@@ -1,39 +1,40 @@
-# Python Programming Internship — Advanced Projects
+# OIBSIP Internship Submissions
 
-This package contains three independently runnable advanced-tier projects:
-1. Secure Password Generator (Tkinter + `secrets`)
-2. BMI Tracker (Tkinter + SQLite + Matplotlib)
-3. LAN Chat Application (TCP sockets + threaded server + Tkinter client + SQLite)
+Python internship project submissions. Each task is in its own folder following
+the `Track-Level-Task-Project` naming convention. Every task folder includes a
+project README and its relevant screenshot.
+
+## Submissions
+
+1. [Password Generator](Python-Programming-Advanced-Task-1-Password-Generator/)
+   — cryptographically secure password generation with a themed Tkinter UI.
+2. [BMI Tracker](Python-Programming-Advanced-Task-2-BMI-Tracker/)
+   — BMI calculation, local history, and trend charts.
+3. [LAN Chat Application](Python-Programming-Advanced-Task-3-LAN-Chat-Application/)
+   — authenticated room-based chat with a Tkinter client.
 
 ## Requirements
+
 - Python 3.10+
-- Tkinter (usually included with Python; Linux may require `python3-tk`)
-- Project 2: `matplotlib`
-- Project 3: standard library only
+- Tkinter (Linux may require `python3-tk`)
+- Matplotlib for the BMI chart (`pip install -r requirements.txt` in the BMI app directory)
 
-Install optional dependency:
+The reusable color palettes and Tkinter styles are in [shared_ui/theme.py](shared_ui/theme.py).
+General architecture, security, and testing notes are in [docs/](docs/).
+
+## Run and test
+
+Run each README's instructions from its nested application directory. For
+example:
+
 ```bash
-python -m pip install matplotlib
+cd Python-Programming-Advanced-Task-1-Password-Generator/password_generator
+python main.py
+python -m unittest discover -s tests -v
 ```
 
-## Run
-From this directory:
+The BMI and chat projects have the same `main.py` / unittest pattern; the chat
+server must be started before connecting clients.
 
-```bash
-python password_generator/main.py
-python bmi_tracker/main.py
-python lan_chat/server.py
-python lan_chat/client.py
-```
-
-For chat, start the server first. On the same computer, leave the client host as `127.0.0.1`.
-For another device on the same trusted LAN, use the server's private LAN IP address.
-Do not expose the chat server directly to the public internet.
-
-## Security and privacy notes
-- Passwords are generated with Python's `secrets` module. Password history is kept only in memory and is not written to disk.
-- BMI records are stored locally in `bmi_tracker/data/bmi_records.db`. They are personal information; protect the computer account and database file.
-- Chat passwords are hashed with PBKDF2-HMAC-SHA256 and random salts. Chat messages are stored in a local SQLite database on the server. The TCP chat protocol is **not encrypted**. Use only on a trusted LAN; do not send sensitive information. For deployment beyond a trusted LAN, add TLS, stronger session management, and operational hardening.
-
-## Validation
-The projects validate user input and handle common operational failures. They are educational internship projects, not production-certified applications.
+Local databases are intentionally not committed. Chat uses plaintext TCP and
+should be run only on a trusted LAN.

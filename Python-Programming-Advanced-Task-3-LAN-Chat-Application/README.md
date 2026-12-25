@@ -1,5 +1,7 @@
 # Real-Time Multi-User Chat Application
 
+![Chat client screenshot](docs/screenshots/chat_client.png)
+
 ## Overview
 A client-server desktop chat application built with Python sockets, threads, Tkinter, and SQLite. It supports registration/login, room-based messaging, message history, and basic in-app notifications.
 
