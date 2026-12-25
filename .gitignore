@@ -1,0 +1,18 @@
+# Python runtime and test artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Local application databases can contain personal or chat data
+*.db
+*.sqlite
+*.sqlite3
+
+# Local environment and editor files
+.env
+.env.*
+.venv/
+venv/
+.idea/
+.vscode/
